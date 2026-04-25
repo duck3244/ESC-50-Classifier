@@ -2161,3 +2161,39 @@ ESC-50-master/README.md
 ESC-50-master/requirements.txt
 ESC-50-master/tests/test_dataset.py
 *.h5
+
+# === project-specific ===
+
+# Dataset (~846MB) — 외부에서 다운로드 가능, 저장소에 커밋 금지
+backend/ESC-50-master/
+
+# 전처리 mel-spectrogram NPZ 캐시 (~163MB)
+backend/cache/
+
+# 학습된 모델 H5 + label_classes.npy (~11MB)
+backend/models/
+
+# 학습 곡선 그래프
+backend/training_history.png
+
+# Python 캐시
+backend/__pycache__/
+backend/**/__pycache__/
+
+# Frontend (npm 패키지 ~84MB, 빌드 산출물)
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+frontend/*.local
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store

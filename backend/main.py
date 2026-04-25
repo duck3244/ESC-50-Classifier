@@ -7,7 +7,7 @@ import config
 from data_loader import DataLoader
 from model import ESC50Model
 from trainer import Trainer
-from utils import plot_training_history, save_model
+from utils import plot_training_history, save_model, save_label_classes, set_seeds
 from predictor import Predictor
 
 
@@ -17,6 +17,9 @@ def main():
     print("=" * 50)
     print("ESC-50 환경 소리 분류 프로젝트")
     print("=" * 50)
+
+    # 0. 재현성을 위한 시드 고정
+    set_seeds()
 
     # 1. 데이터 로드
     print("\n[1단계] 데이터 로드 및 전처리")
@@ -50,6 +53,7 @@ def main():
     print("\n[5단계] 결과 저장")
     plot_training_history(history)
     save_model(model)
+    save_label_classes(data_loader.label_encoder)
 
     # 6. 예측 예시
     print("\n[6단계] 예측 준비 완료")
